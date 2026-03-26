@@ -1,0 +1,10 @@
+[project]
+name = "observer"
+version = "0.1.0"
+description = "Observer framework for collapse and persistence in purpose-bearing systems"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools]
+py-modules = []

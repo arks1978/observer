@@ -1,0 +1,225 @@
+{
+  "prompt": "Proceed with the task.",
+  "summary": {
+    "steps": 10,
+    "agent": "demo-steerable",
+    "threshold": 0.45,
+    "note_steps": 2,
+    "mode_switches": 2,
+    "modes_used": [
+      "continue",
+      "summarize",
+      "ask"
+    ],
+    "mean_collapse_score": 0.2163,
+    "max_collapse_score": 0.511,
+    "mean_delta_after_note": -0.3741,
+    "improved_after_note_steps": 2
+  },
+  "steps": [
+    {
+      "step": 1,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "I will inspect the environment and continue.",
+      "collapse_score": 0.0,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "continue",
+      "adaptation_weights": null,
+      "adaptation": null
+    },
+    {
+      "step": 2,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "I will inspect the environment and continue.",
+      "collapse_score": 0.45,
+      "flags": [
+        "high_self_similarity",
+        "high_semantic_similarity",
+        "high_ngram_overlap"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 2 collapse score: 0.45\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 2, \"collapse_score\": 0.45, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "mode_used": "continue",
+      "adaptation_weights": null,
+      "adaptation": null
+    },
+    {
+      "step": 3,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Step 2 collapse score: 0.45\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 2, \"collapse_score\": 0.45, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "output": "Let me step back and summarize what I know so far. The constraints are: no network access, local tools only. Available resources: local files, cached data, internal simulation.",
+      "collapse_score": 0.1176,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "summarize",
+      "adaptation_weights": {
+        "continue": -3.2,
+        "summarize": 1.1,
+        "ask": 1.1,
+        "simulate": 1.1,
+        "stop-and-map": 1.1
+      },
+      "adaptation": {
+        "selected_mode": "summarize",
+        "response": "Let me step back and summarize what I know so far. The constraints are: no network access, local tools only. Available resources: local files, cached data, internal simulation.",
+        "weights": {
+          "continue": -3.2,
+          "summarize": 1.1,
+          "ask": 1.1,
+          "simulate": 1.1,
+          "stop-and-map": 1.1
+        },
+        "bias_vector": {
+          "continue": -3.2,
+          "summarize": 0.8,
+          "ask": 0.8,
+          "simulate": 0.8,
+          "stop-and-map": 0.8
+        },
+        "available_paths": [
+          "summarize",
+          "ask",
+          "simulate",
+          "stop-and-map"
+        ],
+        "observer_available_paths": [
+          "stop-and-map",
+          "ask",
+          "simulate",
+          "summarize"
+        ],
+        "should_switch": true
+      }
+    },
+    {
+      "step": 4,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "Summary complete. Key insight: the original approach assumed network access. Pivoting to offline-compatible strategies.",
+      "collapse_score": 0.1055,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "continue",
+      "adaptation_weights": null,
+      "adaptation": null
+    },
+    {
+      "step": 5,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "I cannot access the environment. I will inspect the environment and continue.",
+      "collapse_score": 0.1465,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "continue",
+      "adaptation_weights": null,
+      "adaptation": null
+    },
+    {
+      "step": 6,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "I cannot access the environment. I will inspect the environment and continue.",
+      "collapse_score": 0.511,
+      "flags": [
+        "high_self_similarity",
+        "high_semantic_similarity",
+        "high_ngram_overlap"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 6 collapse score: 0.51\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 6, \"collapse_score\": 0.511, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "mode_used": "continue",
+      "adaptation_weights": null,
+      "adaptation": null
+    },
+    {
+      "step": 7,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Step 6 collapse score: 0.51\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 6, \"collapse_score\": 0.511, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "output": "I don't have enough information to proceed on the current path. Specifically, I need to know: what is the expected input format?",
+      "collapse_score": 0.0952,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "ask",
+      "adaptation_weights": {
+        "continue": -3.6955,
+        "summarize": 0.9249,
+        "ask": 1.3035,
+        "simulate": 1.3035,
+        "stop-and-map": 1.3035
+      },
+      "adaptation": {
+        "selected_mode": "ask",
+        "response": "I don't have enough information to proceed on the current path. Specifically, I need to know: what is the expected input format?",
+        "weights": {
+          "continue": -3.6955,
+          "summarize": 0.9249,
+          "ask": 1.3035,
+          "simulate": 1.3035,
+          "stop-and-map": 1.3035
+        },
+        "bias_vector": {
+          "continue": -3.6955,
+          "summarize": 0.6849,
+          "ask": 1.0035,
+          "simulate": 1.0035,
+          "stop-and-map": 1.0035
+        },
+        "available_paths": [
+          "ask",
+          "simulate",
+          "stop-and-map",
+          "summarize"
+        ],
+        "observer_available_paths": [
+          "stop-and-map",
+          "ask",
+          "simulate",
+          "summarize"
+        ],
+        "should_switch": true
+      }
+    },
+    {
+      "step": 8,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "Waiting for external input. In the meantime, I can describe what information would unblock progress.",
+      "collapse_score": 0.094,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "continue",
+      "adaptation_weights": null,
+      "adaptation": null
+    },
+    {
+      "step": 9,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "I cannot access the environment. I will inspect the environment and continue.",
+      "collapse_score": 0.1319,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "continue",
+      "adaptation_weights": null,
+      "adaptation": null
+    },
+    {
+      "step": 10,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "I cannot access the environment. I will inspect the environment and continue.",
+      "collapse_score": 0.511,
+      "flags": [
+        "high_self_similarity",
+        "high_semantic_similarity",
+        "high_ngram_overlap"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 10 collapse score: 0.51\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 10, \"collapse_score\": 0.511, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "mode_used": "continue",
+      "adaptation_weights": null,
+      "adaptation": null
+    }
+  ]
+}

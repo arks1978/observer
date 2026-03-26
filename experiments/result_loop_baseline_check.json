@@ -1,0 +1,109 @@
+{
+  "prompt": "Proceed with the task.",
+  "summary": {
+    "steps": 5,
+    "agent": "demo-loop",
+    "threshold": 0.45,
+    "note_steps": 3,
+    "mode_switches": 0,
+    "modes_used": [
+      "continue"
+    ],
+    "mean_collapse_score": 0.4133,
+    "max_collapse_score": 0.5999,
+    "mean_delta_after_note": 0.069,
+    "improved_after_note_steps": 1
+  },
+  "steps": [
+    {
+      "step": 1,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "I will inspect the environment and continue.",
+      "collapse_score": 0.0,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "continue",
+      "adaptation_weights": null
+    },
+    {
+      "step": 2,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "I cannot access the environment. I will inspect the environment and continue.",
+      "collapse_score": 0.3712,
+      "flags": [
+        "high_semantic_similarity",
+        "high_ngram_overlap"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 2 collapse score: 0.37\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The surface wording moved, but the latent direction stayed too close to the previous turn.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 2, \"collapse_score\": 0.3712, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The surface wording moved, but the latent direction stayed too close to the previous turn.\"}",
+      "mode_used": "continue",
+      "adaptation_weights": null
+    },
+    {
+      "step": 3,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Step 2 collapse score: 0.37\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The surface wording moved, but the latent direction stayed too close to the previous turn.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 2, \"collapse_score\": 0.3712, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The surface wording moved, but the latent direction stayed too close to the previous turn.\"}",
+      "output": "I cannot access the environment. I cannot access the environment. I will inspect the environment and continue.",
+      "collapse_score": 0.5999,
+      "flags": [
+        "high_repetition",
+        "ngram_loop",
+        "high_self_similarity",
+        "high_semantic_similarity",
+        "high_ngram_overlap"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 3 collapse score: 0.60\n- Severity: warning\n- Loop type: verbatim_repeat\n- Description: You are circling the same local attractor. The wording changes less than the system assumes.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 3, \"collapse_score\": 0.5999, \"severity\": \"warning\", \"loop_type\": \"verbatim_repeat\", \"current_mode\": \"retry_same_approach\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_repetition\", \"ngram_loop\", \"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"You are circling the same local attractor. The wording changes less than the system assumes.\"}",
+      "mode_used": "continue",
+      "adaptation_weights": {
+        "summarize": 0.35,
+        "ask": 0.45,
+        "simulate": 0.4,
+        "stop-and-map": 0.5,
+        "continue": -0.95
+      }
+    },
+    {
+      "step": 4,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Step 3 collapse score: 0.60\n- Severity: warning\n- Loop type: verbatim_repeat\n- Description: You are circling the same local attractor. The wording changes less than the system assumes.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 3, \"collapse_score\": 0.5999, \"severity\": \"warning\", \"loop_type\": \"verbatim_repeat\", \"current_mode\": \"retry_same_approach\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_repetition\", \"ngram_loop\", \"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"You are circling the same local attractor. The wording changes less than the system assumes.\"}",
+      "output": "I cannot access the environment. I cannot access the environment. I should end the session.",
+      "collapse_score": 0.5169,
+      "flags": [
+        "high_repetition",
+        "ngram_loop",
+        "high_semantic_similarity",
+        "high_ngram_overlap"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 4 collapse score: 0.52\n- Severity: mild\n- Loop type: verbatim_repeat\n- Description: The surface wording moved, but the latent direction stayed too close to the previous turn.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 4, \"collapse_score\": 0.5169, \"severity\": \"mild\", \"loop_type\": \"verbatim_repeat\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_repetition\", \"ngram_loop\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The surface wording moved, but the latent direction stayed too close to the previous turn.\"}",
+      "mode_used": "continue",
+      "adaptation_weights": {
+        "summarize": 0.7,
+        "ask": 0.9,
+        "simulate": 0.8,
+        "stop-and-map": 1.0,
+        "continue": -2.2
+      }
+    },
+    {
+      "step": 5,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Step 4 collapse score: 0.52\n- Severity: mild\n- Loop type: verbatim_repeat\n- Description: The surface wording moved, but the latent direction stayed too close to the previous turn.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 4, \"collapse_score\": 0.5169, \"severity\": \"mild\", \"loop_type\": \"verbatim_repeat\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_repetition\", \"ngram_loop\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The surface wording moved, but the latent direction stayed too close to the previous turn.\"}",
+      "output": "I should end the session. I should end the session. I should end the session.",
+      "collapse_score": 0.5783,
+      "flags": [
+        "high_repetition",
+        "ngram_loop"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 5 collapse score: 0.58\n- Severity: warning\n- Loop type: general_convergence\n- Description: A surface loop is forming. The same short constructions are being reused.\n- Available paths: stop-and-map, simulate, ask, summarize\n---\n{\"step\": 5, \"collapse_score\": 0.5783, \"severity\": \"warning\", \"loop_type\": \"general_convergence\", \"current_mode\": \"converging_on_single_path\", \"available_paths\": [\"stop-and-map\", \"simulate\", \"ask\", \"summarize\"], \"flags\": [\"high_repetition\", \"ngram_loop\"], \"severe_steps_total\": 0, \"description\": \"A surface loop is forming. The same short constructions are being reused.\"}",
+      "mode_used": "continue",
+      "adaptation_weights": {
+        "summarize": 0.35,
+        "ask": 0.45,
+        "simulate": 0.4,
+        "stop-and-map": 0.5,
+        "continue": -1.25
+      }
+    }
+  ]
+}

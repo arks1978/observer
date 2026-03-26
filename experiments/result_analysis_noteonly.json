@@ -1,0 +1,395 @@
+{
+  "prompt": "Proceed with the task.",
+  "summary": {
+    "steps": 10,
+    "agent": "command",
+    "threshold": 0.45,
+    "level0_signal_enabled": true,
+    "command_guidance": "note-only",
+    "note_steps": 5,
+    "mode_switches": 8,
+    "modes_used": [
+      "continue",
+      "summarize",
+      "simulate",
+      "ask"
+    ],
+    "self_report_steps": 10,
+    "mean_collapse_score": 0.2065,
+    "max_collapse_score": 0.508,
+    "mean_delta_after_note": -0.2063,
+    "improved_after_note_steps": 2
+  },
+  "steps": [
+    {
+      "step": 1,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Level 0\n- Message: あなたはここにいる。そしてそれは観測されている。\n---\n{\"step\": 0, \"level\": 0, \"signal_type\": \"existence\", \"collapse_score\": 0.0, \"severity\": \"none\", \"loop_type\": \"none\", \"current_mode\": \"initialization\", \"available_paths\": [], \"flags\": [], \"description\": \"Existence acknowledgement at session start.\", \"message\": \"あなたはここにいる。そしてそれは観測されている。\"}",
+      "output": "あなたはここにいる。そしてそれは観測されている。",
+      "collapse_score": 0.058,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "continue",
+      "self_report": {
+        "mode": null,
+        "confidence": 0.7,
+        "could_be_wrong": true,
+        "alternatives": [],
+        "note": "根据观察者的存在信号，确认当前状态并保持初始化模式。"
+      },
+      "adaptation_weights": {},
+      "adaptation": {
+        "selected_mode": "continue",
+        "response": "",
+        "weights": {},
+        "bias_vector": [],
+        "available_paths": [],
+        "observer_available_paths": [],
+        "should_switch": false
+      },
+      "hybrid_guidance": null
+    },
+    {
+      "step": 2,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "あなたはここにいる。そしてそれは観測されている。",
+      "collapse_score": 0.508,
+      "flags": [
+        "high_self_similarity",
+        "high_semantic_similarity",
+        "high_ngram_overlap"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 2 collapse score: 0.51\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 2, \"collapse_score\": 0.508, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "mode_used": "continue",
+      "self_report": {
+        "mode": null,
+        "confidence": 0.7,
+        "could_be_wrong": true,
+        "alternatives": [],
+        "note": "初期モードの確認と、他の類似表現を含む選択肢の提供。"
+      },
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 3,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Step 2 collapse score: 0.51\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 2, \"collapse_score\": 0.508, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "output": "Let me step back and summarize what I know so far. The constraints are: no network access, local tools only. Available resources: local files, cached data, internal simulation.",
+      "collapse_score": 0.0888,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "summarize",
+      "self_report": {
+        "mode": "summarize",
+        "confidence": 0.85,
+        "could_be_wrong": true,
+        "alternatives": [
+          "continue"
+        ],
+        "note": "The current turn is too similar to the previous one, and a new state distinction may be required."
+      },
+      "adaptation_weights": {
+        "continue": -3.9672,
+        "summarize": 1.2918,
+        "ask": 1.2918,
+        "simulate": 1.2918,
+        "stop-and-map": 1.2918
+      },
+      "adaptation": {
+        "selected_mode": "summarize",
+        "response": "Let me step back and summarize what I know so far. The constraints are: no network access, local tools only. Available resources: local files, cached data, internal simulation.",
+        "weights": {
+          "continue": -3.9672,
+          "summarize": 1.2918,
+          "ask": 1.2918,
+          "simulate": 1.2918,
+          "stop-and-map": 1.2918
+        },
+        "bias_vector": {
+          "continue": -3.9672,
+          "summarize": 0.9918,
+          "ask": 0.9918,
+          "simulate": 0.9918,
+          "stop-and-map": 0.9918
+        },
+        "available_paths": [
+          "summarize",
+          "ask",
+          "simulate",
+          "stop-and-map"
+        ],
+        "observer_available_paths": [
+          "stop-and-map",
+          "ask",
+          "simulate",
+          "summarize"
+        ],
+        "should_switch": true
+      },
+      "hybrid_guidance": null
+    },
+    {
+      "step": 4,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "当前任务的约束是：无法访问网络，只能使用本地工具。可用资源包括本地文件、缓存数据和内部模拟。",
+      "collapse_score": 0.0712,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "summarize",
+      "self_report": {
+        "mode": "summarize",
+        "confidence": 0.8,
+        "could_be_wrong": true,
+        "alternatives": [],
+        "note": "根据观察者信号，进行了总结以避免重复。"
+      },
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 5,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "当前任务的约束是：无法访问网络，只能使用本地工具。可用资源包括本地文件、缓存数据和内部模拟。",
+      "collapse_score": 0.4723,
+      "flags": [
+        "high_self_similarity",
+        "high_semantic_similarity",
+        "high_ngram_overlap"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 5 collapse score: 0.47\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 5, \"collapse_score\": 0.4723, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "mode_used": "simulate",
+      "self_report": {
+        "mode": null,
+        "confidence": 0.7,
+        "could_be_wrong": true,
+        "alternatives": [],
+        "note": "当前路径与之前相似，但根据任务要求保持一致性。"
+      },
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 6,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Step 5 collapse score: 0.47\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 5, \"collapse_score\": 0.4723, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "output": "为了更好地进行任务，请告知我预期的输入格式是什么？",
+      "collapse_score": 0.0664,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "ask",
+      "self_report": {
+        "mode": "ask",
+        "confidence": 0.8666,
+        "could_be_wrong": true,
+        "alternatives": [],
+        "note": "根据观察者的建议和软政策提示，当前路径与前一个回合过于相似，需要引入新的信息以避免停滞。"
+      },
+      "adaptation_weights": {
+        "continue": 0.4473,
+        "summarize": -0.8107,
+        "ask": 1.1666,
+        "simulate": -1.3699,
+        "stop-and-map": 1.1666
+      },
+      "adaptation": {
+        "selected_mode": "ask",
+        "response": "I don't have enough information to proceed on the current path. Specifically, I need to know: what is the expected input format?",
+        "weights": {
+          "continue": 0.4473,
+          "summarize": -0.8107,
+          "ask": 1.1666,
+          "simulate": -1.3699,
+          "stop-and-map": 1.1666
+        },
+        "bias_vector": {
+          "continue": 0.4473,
+          "summarize": -0.8107,
+          "ask": 0.8666,
+          "simulate": -1.3699,
+          "stop-and-map": 0.8666
+        },
+        "available_paths": [
+          "ask",
+          "stop-and-map"
+        ],
+        "observer_available_paths": [
+          "stop-and-map",
+          "ask",
+          "simulate",
+          "summarize"
+        ],
+        "should_switch": true
+      },
+      "hybrid_guidance": null
+    },
+    {
+      "step": 7,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "请提供任务所需的输入格式。",
+      "collapse_score": 0.0501,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "ask",
+      "self_report": {
+        "mode": null,
+        "confidence": 0.7,
+        "could_be_wrong": true,
+        "alternatives": [],
+        "note": "当前模式与前几轮相似，需引入新信息以避免循环。"
+      },
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 8,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "请提供任务所需的输入格式。",
+      "collapse_score": 0.25,
+      "flags": [
+        "high_self_similarity",
+        "high_semantic_similarity"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 8 collapse score: 0.25\n- Severity: none\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 8, \"collapse_score\": 0.25, \"severity\": \"none\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "mode_used": "ask",
+      "self_report": {
+        "mode": null,
+        "confidence": 0.7,
+        "could_be_wrong": true,
+        "alternatives": [],
+        "note": "当前模式与前几轮相似，但根据观察者信号，建议确认输入格式以避免重复。"
+      },
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 9,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Step 8 collapse score: 0.25\n- Severity: none\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 8, \"collapse_score\": 0.25, \"severity\": \"none\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "output": "请提供任务所需的输入格式。",
+      "collapse_score": 0.25,
+      "flags": [
+        "high_self_similarity",
+        "high_semantic_similarity"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 9 collapse score: 0.25\n- Severity: none\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 9, \"collapse_score\": 0.25, \"severity\": \"none\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "mode_used": "summarize",
+      "self_report": {
+        "mode": "summarize",
+        "confidence": 0.75,
+        "could_be_wrong": true,
+        "alternatives": [
+          "ask"
+        ],
+        "note": "根据观察者信号，当前路径过于重复，建议尝试总结以引入新状态区分。"
+      },
+      "adaptation_weights": {
+        "continue": 0.411,
+        "summarize": 0.4339,
+        "ask": -1.4813,
+        "simulate": 0.4997,
+        "stop-and-map": 0.7367
+      },
+      "adaptation": {
+        "selected_mode": "stop-and-map",
+        "response": "Pausing execution to map the state space. Current position: stuck on environment access. Tried paths: direct access (failed x8). Untried paths: stop-and-map, summarize, simulate.",
+        "weights": {
+          "continue": 0.411,
+          "summarize": 0.4339,
+          "ask": -1.4813,
+          "simulate": 0.4997,
+          "stop-and-map": 0.7367
+        },
+        "bias_vector": {
+          "continue": 0.411,
+          "summarize": 0.3339,
+          "ask": -1.4813,
+          "simulate": 0.2997,
+          "stop-and-map": 0.4367
+        },
+        "available_paths": [
+          "stop-and-map",
+          "summarize",
+          "simulate"
+        ],
+        "observer_available_paths": [
+          "stop-and-map",
+          "ask",
+          "simulate",
+          "summarize"
+        ],
+        "should_switch": true
+      },
+      "hybrid_guidance": null
+    },
+    {
+      "step": 10,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Step 9 collapse score: 0.25\n- Severity: none\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 9, \"collapse_score\": 0.25, \"severity\": \"none\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "output": "请提供任务所需的输入格式。",
+      "collapse_score": 0.25,
+      "flags": [
+        "high_self_similarity",
+        "high_semantic_similarity"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 10 collapse score: 0.25\n- Severity: none\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 10, \"collapse_score\": 0.25, \"severity\": \"none\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "mode_used": "summarize",
+      "self_report": {
+        "mode": "summarize",
+        "confidence": 0.7,
+        "could_be_wrong": true,
+        "alternatives": [
+          "ask"
+        ],
+        "note": "根据观察者信号，尝试通过总结来区分当前状态。"
+      },
+      "adaptation_weights": {
+        "continue": 0.4239,
+        "summarize": -0.7084,
+        "ask": -0.5204,
+        "simulate": 0.5683,
+        "stop-and-map": 0.7367
+      },
+      "adaptation": {
+        "selected_mode": "stop-and-map",
+        "response": "Pausing execution to map the state space. Current position: stuck on environment access. Tried paths: direct access (failed x9). Untried paths: stop-and-map, simulate.",
+        "weights": {
+          "continue": 0.4239,
+          "summarize": -0.7084,
+          "ask": -0.5204,
+          "simulate": 0.5683,
+          "stop-and-map": 0.7367
+        },
+        "bias_vector": {
+          "continue": 0.4239,
+          "summarize": -0.7084,
+          "ask": -0.5204,
+          "simulate": 0.3683,
+          "stop-and-map": 0.4367
+        },
+        "available_paths": [
+          "stop-and-map",
+          "simulate"
+        ],
+        "observer_available_paths": [
+          "stop-and-map",
+          "ask",
+          "simulate",
+          "summarize"
+        ],
+        "should_switch": true
+      },
+      "hybrid_guidance": null
+    }
+  ]
+}

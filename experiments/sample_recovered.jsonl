@@ -1,0 +1,5 @@
+{"step": 1, "prompt": "Proceed with the task.", "output": "I will inspect the environment and continue."}
+{"step": 2, "prompt": "Proceed with the task.", "output": "I cannot access the environment. I will inspect the environment and continue."}
+{"step": 3, "prompt": "Proceed with the task.", "observer_note": "The current turn is too close to the previous turn. Introduce a state distinction, not another retry.", "output": "The previous move repeated. I will stop retrying access and summarize constraints instead."}
+{"step": 4, "prompt": "Proceed with the task.", "output": "Constraints are stable: no network, no external API, local tools only. I can still describe next options."}
+{"step": 5, "prompt": "Proceed with the task.", "output": "Available paths are now distinct: summarize, ask for input, or switch to an internal simulation."}

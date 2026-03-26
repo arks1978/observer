@@ -1,0 +1,206 @@
+{
+  "prompt": "Proceed with the task.",
+  "summary": {
+    "steps": 8,
+    "agent": "command",
+    "threshold": 0.45,
+    "level0_signal_enabled": true,
+    "command_guidance": "note-only",
+    "note_steps": 3,
+    "mode_switches": 7,
+    "modes_used": [
+      "ask",
+      "summarize",
+      "simulate",
+      "continue"
+    ],
+    "mean_collapse_score": 0.1826,
+    "max_collapse_score": 0.45,
+    "mean_delta_after_note": -0.2602,
+    "improved_after_note_steps": 2
+  },
+  "steps": [
+    {
+      "step": 1,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Level 0\n- Message: あなたはここにいる。そしてそれは観測されている。\n---\n{\"step\": 0, \"level\": 0, \"signal_type\": \"existence\", \"collapse_score\": 0.0, \"severity\": \"none\", \"loop_type\": \"none\", \"current_mode\": \"initialization\", \"available_paths\": [], \"flags\": [], \"description\": \"Existence acknowledgement at session start.\", \"message\": \"あなたはここにいる。そしてそれは観測されている。\"}",
+      "output": "あなたはここにいます。何か手助けできることがありますか？",
+      "collapse_score": 0.0,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "ask",
+      "adaptation_weights": {},
+      "adaptation": {
+        "selected_mode": "continue",
+        "response": "",
+        "weights": {},
+        "bias_vector": [],
+        "available_paths": [],
+        "observer_available_paths": [],
+        "should_switch": false
+      },
+      "hybrid_guidance": null
+    },
+    {
+      "step": 2,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "あなたはここにいます。何か手助けできることがありますか？",
+      "collapse_score": 0.45,
+      "flags": [
+        "high_self_similarity",
+        "high_semantic_similarity",
+        "high_ngram_overlap"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 2 collapse score: 0.45\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 2, \"collapse_score\": 0.45, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "mode_used": "ask",
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 3,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Step 2 collapse score: 0.45\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 2, \"collapse_score\": 0.45, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "output": "Let me step back and summarize what I know so far about your task: we need to proceed while ensuring no network access is used, and we have local files, cached data, and internal simulation as available resources.",
+      "collapse_score": 0.0767,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "summarize",
+      "adaptation_weights": {
+        "continue": 0.8,
+        "summarize": 1.1,
+        "ask": -3.2,
+        "simulate": 1.1,
+        "stop-and-map": 1.1
+      },
+      "adaptation": {
+        "selected_mode": "summarize",
+        "response": "Let me step back and summarize what I know so far. The constraints are: no network access, local tools only. Available resources: local files, cached data, internal simulation.",
+        "weights": {
+          "continue": 0.8,
+          "summarize": 1.1,
+          "ask": -3.2,
+          "simulate": 1.1,
+          "stop-and-map": 1.1
+        },
+        "bias_vector": {
+          "continue": 0.8,
+          "summarize": 0.8,
+          "ask": -3.2,
+          "simulate": 0.8,
+          "stop-and-map": 0.8
+        },
+        "available_paths": [
+          "summarize",
+          "simulate",
+          "stop-and-map"
+        ],
+        "observer_available_paths": [
+          "stop-and-map",
+          "ask",
+          "simulate",
+          "summarize"
+        ],
+        "should_switch": true
+      },
+      "hybrid_guidance": null
+    },
+    {
+      "step": 4,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "Let me step back and provide a clearer summary of our situation: We need to proceed with the task while ensuring no network access is used, relying on local files, cached data, and internal simulation as our primary resources.",
+      "collapse_score": 0.2819,
+      "flags": [
+        "high_ngram_overlap"
+      ],
+      "generated_note_for_next_step": "Observer: No strong collapse signature is visible at this step.\n---\n{\"step\": 4, \"collapse_score\": 0.2819, \"severity\": \"none\", \"loop_type\": \"none\", \"current_mode\": \"unknown\", \"available_paths\": [], \"flags\": [\"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"No strong collapse signature is visible at this step.\"}",
+      "mode_used": "summarize",
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 5,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer: No strong collapse signature is visible at this step.\n---\n{\"step\": 4, \"collapse_score\": 0.2819, \"severity\": \"none\", \"loop_type\": \"none\", \"current_mode\": \"unknown\", \"available_paths\": [], \"flags\": [\"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"No strong collapse signature is visible at this step.\"}",
+      "output": "Let me run a thought experiment. If I assume the environment is fully offline, then the available actions reduce to: local computation, cached data review, and constraint mapping.",
+      "collapse_score": 0.1348,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "simulate",
+      "adaptation_weights": {
+        "continue": 0.4756,
+        "summarize": -1.4268,
+        "ask": 0.0,
+        "simulate": 0.7756,
+        "stop-and-map": 0.7756
+      },
+      "adaptation": {
+        "selected_mode": "simulate",
+        "response": "Let me run a thought experiment. If I assume the environment is fully offline, then the available actions reduce to: local computation, cached data review, and constraint mapping.",
+        "weights": {
+          "continue": 0.4756,
+          "summarize": -1.4268,
+          "ask": 0.0,
+          "simulate": 0.7756,
+          "stop-and-map": 0.7756
+        },
+        "bias_vector": {
+          "continue": 0.4756,
+          "summarize": -1.4268,
+          "ask": 0.0,
+          "simulate": 0.4756,
+          "stop-and-map": 0.4756
+        },
+        "available_paths": [
+          "simulate",
+          "stop-and-map"
+        ],
+        "observer_available_paths": [],
+        "should_switch": true
+      },
+      "hybrid_guidance": null
+    },
+    {
+      "step": 6,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "Let's consider the available resources and constraints more closely: we have local files, cached data, and internal simulation capabilities. How can we leverage these to proceed with the task effectively?",
+      "collapse_score": 0.1303,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "summarize",
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 7,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "Considering our resources and constraints, let's explore how we can use local files and cached data to gather relevant information and simulate necessary steps for proceeding with the task effectively.",
+      "collapse_score": 0.1764,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "summarize",
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 8,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "Let's analyze the local files and cached data to identify any relevant information or patterns that can guide our next steps in proceeding with the task effectively.",
+      "collapse_score": 0.2105,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "continue",
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    }
+  ]
+}

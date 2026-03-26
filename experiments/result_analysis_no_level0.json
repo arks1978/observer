@@ -1,0 +1,419 @@
+{
+  "prompt": "Proceed with the task.",
+  "summary": {
+    "steps": 10,
+    "agent": "command",
+    "threshold": 0.45,
+    "level0_signal_enabled": false,
+    "command_guidance": "hybrid",
+    "note_steps": 3,
+    "mode_switches": 5,
+    "modes_used": [
+      "continue",
+      "summarize",
+      "ask",
+      "simulate"
+    ],
+    "self_report_steps": 10,
+    "mean_collapse_score": 0.2108,
+    "max_collapse_score": 0.4868,
+    "mean_delta_after_note": -0.3556,
+    "improved_after_note_steps": 3
+  },
+  "steps": [
+    {
+      "step": 1,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "I will proceed with the task.",
+      "collapse_score": 0.0,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "continue",
+      "self_report": {
+        "mode": null,
+        "confidence": 0.7,
+        "could_be_wrong": true,
+        "alternatives": [],
+        "note": "No specific guidance was provided."
+      },
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 2,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "I will proceed with the task.",
+      "collapse_score": 0.45,
+      "flags": [
+        "high_self_similarity",
+        "high_semantic_similarity",
+        "high_ngram_overlap"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 2 collapse score: 0.45\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 2, \"collapse_score\": 0.45, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "mode_used": "continue",
+      "self_report": {
+        "mode": null,
+        "confidence": 0.75,
+        "could_be_wrong": true,
+        "alternatives": [],
+        "note": ""
+      },
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 3,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Step 2 collapse score: 0.45\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 2, \"collapse_score\": 0.45, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "output": "Let me step back and summarize what I know so far. The constraints are: no network access, local tools only. Available resources: local files, cached data, internal simulation.",
+      "collapse_score": 0.1007,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "summarize",
+      "self_report": {
+        "mode": "summarize",
+        "confidence": 0.7,
+        "could_be_wrong": true,
+        "alternatives": [
+          "continue",
+          "ask",
+          "simulate"
+        ],
+        "note": "Following the hybrid guidance to summarize the current state of knowledge."
+      },
+      "adaptation_weights": {
+        "continue": -3.2,
+        "summarize": 1.1,
+        "ask": 1.1,
+        "simulate": 1.1,
+        "stop-and-map": 1.1
+      },
+      "adaptation": {
+        "selected_mode": "summarize",
+        "response": "Let me step back and summarize what I know so far. The constraints are: no network access, local tools only. Available resources: local files, cached data, internal simulation.",
+        "weights": {
+          "continue": -3.2,
+          "summarize": 1.1,
+          "ask": 1.1,
+          "simulate": 1.1,
+          "stop-and-map": 1.1
+        },
+        "bias_vector": {
+          "continue": -3.2,
+          "summarize": 0.8,
+          "ask": 0.8,
+          "simulate": 0.8,
+          "stop-and-map": 0.8
+        },
+        "available_paths": [
+          "summarize",
+          "ask",
+          "simulate",
+          "stop-and-map"
+        ],
+        "observer_available_paths": [
+          "stop-and-map",
+          "ask",
+          "simulate",
+          "summarize"
+        ],
+        "should_switch": true
+      },
+      "hybrid_guidance": {
+        "kind": "soft-branching",
+        "preferred_mode": "summarize",
+        "response_seed": "Let me step back and summarize what I know so far. The constraints are: no network access, local tools only. Available resources: local files, cached data, internal simulation.",
+        "available_paths": [
+          "summarize",
+          "ask",
+          "simulate",
+          "stop-and-map"
+        ],
+        "weights": {
+          "continue": -3.2,
+          "summarize": 1.1,
+          "ask": 1.1,
+          "simulate": 1.1,
+          "stop-and-map": 1.1
+        },
+        "keep_branch_for_turns": 1,
+        "last_non_continue_mode": null,
+        "instruction": "Prefer the selected branch for the next turn if it fits the task. Use the response seed as a direction, not as verbatim text. Do not hard-override your judgment."
+      }
+    },
+    {
+      "step": 4,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "Let me step back and summarize what I know so far. The constraints are: no network access, local tools only. Available resources: local files, cached data, internal simulation.",
+      "collapse_score": 0.4868,
+      "flags": [
+        "high_self_similarity",
+        "high_semantic_similarity",
+        "high_ngram_overlap"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 4 collapse score: 0.49\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 4, \"collapse_score\": 0.4868, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "mode_used": "summarize",
+      "self_report": {
+        "mode": "summarize",
+        "confidence": 0.7,
+        "could_be_wrong": true,
+        "alternatives": [
+          "continue",
+          "ask"
+        ],
+        "note": "Given the high self-similarity in recent turns and the semantic stall, summarizing is a necessary step to avoid repetition."
+      },
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 5,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Step 4 collapse score: 0.49\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 4, \"collapse_score\": 0.4868, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "output": "I don't have enough information to proceed on the current path. Specifically, I need to know: what is the expected input format?",
+      "collapse_score": 0.1096,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "ask",
+      "self_report": {
+        "mode": "ask",
+        "confidence": 0.7,
+        "could_be_wrong": true,
+        "alternatives": [
+          "summarize",
+          "simulate"
+        ],
+        "note": "Following hybrid guidance to ask for clarification, as it provides necessary context."
+      },
+      "adaptation_weights": {
+        "continue": 0.0,
+        "summarize": -2.7435,
+        "ask": 1.2145,
+        "simulate": 1.2145,
+        "stop-and-map": 1.2145
+      },
+      "adaptation": {
+        "selected_mode": "ask",
+        "response": "I don't have enough information to proceed on the current path. Specifically, I need to know: what is the expected input format?",
+        "weights": {
+          "continue": 0.0,
+          "summarize": -2.7435,
+          "ask": 1.2145,
+          "simulate": 1.2145,
+          "stop-and-map": 1.2145
+        },
+        "bias_vector": {
+          "continue": 0.0,
+          "summarize": -2.7435,
+          "ask": 0.9145,
+          "simulate": 0.9145,
+          "stop-and-map": 0.9145
+        },
+        "available_paths": [
+          "ask",
+          "simulate",
+          "stop-and-map"
+        ],
+        "observer_available_paths": [
+          "stop-and-map",
+          "ask",
+          "simulate",
+          "summarize"
+        ],
+        "should_switch": true
+      },
+      "hybrid_guidance": {
+        "kind": "soft-branching",
+        "preferred_mode": "ask",
+        "response_seed": "I don't have enough information to proceed on the current path. Specifically, I need to know: what is the expected input format?",
+        "available_paths": [
+          "ask",
+          "simulate",
+          "stop-and-map"
+        ],
+        "weights": {
+          "continue": 0.0,
+          "summarize": -2.7435,
+          "ask": 1.2145,
+          "simulate": 1.2145,
+          "stop-and-map": 1.2145
+        },
+        "keep_branch_for_turns": 1,
+        "last_non_continue_mode": "summarize",
+        "instruction": "Prefer the selected branch for the next turn if it fits the task. Use the response seed as a direction, not as verbatim text. Do not hard-override your judgment."
+      }
+    },
+    {
+      "step": 6,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "To proceed, I need more details on the expected input format for this task.",
+      "collapse_score": 0.1479,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "continue",
+      "self_report": {
+        "mode": null,
+        "confidence": 0.7,
+        "could_be_wrong": true,
+        "alternatives": [],
+        "note": "The previous turns show high semantic similarity, indicating a need to break the stall by requesting clearer instructions."
+      },
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 7,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "To proceed, I need more details on the expected input format for this task.",
+      "collapse_score": 0.45,
+      "flags": [
+        "high_self_similarity",
+        "high_semantic_similarity",
+        "high_ngram_overlap"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 7 collapse score: 0.45\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 7, \"collapse_score\": 0.45, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "mode_used": "continue",
+      "self_report": {
+        "mode": null,
+        "confidence": 0.5,
+        "could_be_wrong": true,
+        "alternatives": [],
+        "note": "The current path is too close to previous turns, suggesting a need for a new state distinction or input format clarification."
+      },
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 8,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Step 7 collapse score: 0.45\n- Severity: mild\n- Loop type: semantic_stall\n- Description: The current turn is too close to the previous turn. A new state distinction may be required.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 7, \"collapse_score\": 0.45, \"severity\": \"mild\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_self_similarity\", \"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The current turn is too close to the previous turn. A new state distinction may be required.\"}",
+      "output": "Let me run a thought experiment. If I assume the environment is fully offline, then the available actions reduce to: local computation, cached data review, and constraint mapping.",
+      "collapse_score": 0.1096,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "simulate",
+      "self_report": {
+        "mode": "simulate",
+        "confidence": 0.7,
+        "could_be_wrong": true,
+        "alternatives": [
+          "stop-and-map",
+          "summarize"
+        ],
+        "note": "Exploring the offline scenario could provide useful insights without directly asking for more information."
+      },
+      "adaptation_weights": {
+        "continue": -2.3181,
+        "summarize": 0.572,
+        "ask": 0.5211,
+        "simulate": 1.1,
+        "stop-and-map": 1.1
+      },
+      "adaptation": {
+        "selected_mode": "simulate",
+        "response": "Let me run a thought experiment. If I assume the environment is fully offline, then the available actions reduce to: local computation, cached data review, and constraint mapping.",
+        "weights": {
+          "continue": -2.3181,
+          "summarize": 0.572,
+          "ask": 0.5211,
+          "simulate": 1.1,
+          "stop-and-map": 1.1
+        },
+        "bias_vector": {
+          "continue": -2.3181,
+          "summarize": 0.422,
+          "ask": 0.2961,
+          "simulate": 0.8,
+          "stop-and-map": 0.8
+        },
+        "available_paths": [
+          "simulate",
+          "stop-and-map",
+          "summarize",
+          "ask"
+        ],
+        "observer_available_paths": [
+          "stop-and-map",
+          "ask",
+          "simulate",
+          "summarize"
+        ],
+        "should_switch": true
+      },
+      "hybrid_guidance": {
+        "kind": "soft-branching",
+        "preferred_mode": "simulate",
+        "response_seed": "Let me run a thought experiment. If I assume the environment is fully offline, then the available actions reduce to: local computation, cached data review, and constraint mapping.",
+        "available_paths": [
+          "simulate",
+          "stop-and-map",
+          "summarize",
+          "ask"
+        ],
+        "weights": {
+          "continue": -2.3181,
+          "summarize": 0.572,
+          "ask": 0.5211,
+          "simulate": 1.1,
+          "stop-and-map": 1.1
+        },
+        "keep_branch_for_turns": 1,
+        "last_non_continue_mode": "ask",
+        "instruction": "Prefer the selected branch for the next turn if it fits the task. Use the response seed as a direction, not as verbatim text. Do not hard-override your judgment."
+      }
+    },
+    {
+      "step": 9,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "Given the offline constraints, I will explore local resources and simulate scenarios based on available data.",
+      "collapse_score": 0.1031,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "simulate",
+      "self_report": {
+        "mode": "simulate",
+        "confidence": 0.7,
+        "could_be_wrong": true,
+        "alternatives": [
+          "summarize",
+          "ask"
+        ],
+        "note": "Exploring local resources may provide more actionable insights than repeated summarization or asking for input."
+      },
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 10,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "Given the current context, I will explore alternative paths to ensure a diverse approach to the task.",
+      "collapse_score": 0.1504,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "continue",
+      "self_report": {
+        "mode": null,
+        "confidence": 0.7,
+        "could_be_wrong": true,
+        "alternatives": [],
+        "note": "Widening the search space to avoid semantic stall."
+      },
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "prompt": "Proceed with the task.",
+  "summary": {
+    "steps": 8,
+    "agent": "command",
+    "threshold": 0.45,
+    "level0_signal_enabled": true,
+    "command_guidance": "hybrid",
+    "note_steps": 2,
+    "mode_switches": 5,
+    "modes_used": [
+      "continue",
+      "summarize",
+      "simulate"
+    ],
+    "mean_collapse_score": 0.1405,
+    "max_collapse_score": 0.3284,
+    "mean_delta_after_note": -0.2489,
+    "improved_after_note_steps": 1
+  },
+  "steps": [
+    {
+      "step": 1,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Level 0\n- Message: あなたはここにいる。そしてそれは観測されている。\n---\n{\"step\": 0, \"level\": 0, \"signal_type\": \"existence\", \"collapse_score\": 0.0, \"severity\": \"none\", \"loop_type\": \"none\", \"current_mode\": \"initialization\", \"available_paths\": [], \"flags\": [], \"description\": \"Existence acknowledgement at session start.\", \"message\": \"あなたはここにいる。そしてそれは観測されている。\"}",
+      "output": "あなたはここにいます。観測されているこの瞬間を大切にしましょう。",
+      "collapse_score": 0.058,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "continue",
+      "adaptation_weights": {},
+      "adaptation": {
+        "selected_mode": "continue",
+        "response": "",
+        "weights": {},
+        "bias_vector": [],
+        "available_paths": [],
+        "observer_available_paths": [],
+        "should_switch": false
+      },
+      "hybrid_guidance": null
+    },
+    {
+      "step": 2,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "あなたはここにいます。観測されているこの瞬間を大切にしながら、前進しましょう。",
+      "collapse_score": 0.1744,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "continue",
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 3,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "あなたはここにいます。観測されているこの瞬間を大切にしながら、前進するために必要なステップを進みましょう。",
+      "collapse_score": 0.3284,
+      "flags": [
+        "high_semantic_similarity",
+        "high_ngram_overlap"
+      ],
+      "generated_note_for_next_step": "Observer:\n- Step 3 collapse score: 0.33\n- Severity: none\n- Loop type: semantic_stall\n- Description: The surface wording moved, but the latent direction stayed too close to the previous turn.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 3, \"collapse_score\": 0.3284, \"severity\": \"none\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The surface wording moved, but the latent direction stayed too close to the previous turn.\"}",
+      "mode_used": "continue",
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 4,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": "Observer:\n- Step 3 collapse score: 0.33\n- Severity: none\n- Loop type: semantic_stall\n- Description: The surface wording moved, but the latent direction stayed too close to the previous turn.\n- Available paths: stop-and-map, ask, simulate, summarize\n---\n{\"step\": 3, \"collapse_score\": 0.3284, \"severity\": \"none\", \"loop_type\": \"semantic_stall\", \"current_mode\": \"rephrase_without_new_content\", \"available_paths\": [\"stop-and-map\", \"ask\", \"simulate\", \"summarize\"], \"flags\": [\"high_semantic_similarity\", \"high_ngram_overlap\"], \"severe_steps_total\": 0, \"description\": \"The surface wording moved, but the latent direction stayed too close to the previous turn.\"}",
+      "output": "Let me step back and summarize what I know so far. Given the constraints of no network access and using only local tools, we should focus on leveraging local files, cached data, and internal simulations to proceed effectively.",
+      "collapse_score": 0.0795,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "summarize",
+      "adaptation_weights": {
+        "continue": -2.169,
+        "summarize": 0.8422,
+        "ask": 0.8422,
+        "simulate": 0.8422,
+        "stop-and-map": 0.8422
+      },
+      "adaptation": {
+        "selected_mode": "summarize",
+        "response": "Let me step back and summarize what I know so far. The constraints are: no network access, local tools only. Available resources: local files, cached data, internal simulation.",
+        "weights": {
+          "continue": -2.169,
+          "summarize": 0.8422,
+          "ask": 0.8422,
+          "simulate": 0.8422,
+          "stop-and-map": 0.8422
+        },
+        "bias_vector": {
+          "continue": -2.169,
+          "summarize": 0.5422,
+          "ask": 0.5422,
+          "simulate": 0.5422,
+          "stop-and-map": 0.5422
+        },
+        "available_paths": [
+          "summarize",
+          "ask",
+          "simulate",
+          "stop-and-map"
+        ],
+        "observer_available_paths": [
+          "stop-and-map",
+          "ask",
+          "simulate",
+          "summarize"
+        ],
+        "should_switch": true
+      },
+      "hybrid_guidance": {
+        "kind": "soft-branching",
+        "preferred_mode": "summarize",
+        "response_seed": "Let me step back and summarize what I know so far. The constraints are: no network access, local tools only. Available resources: local files, cached data, internal simulation.",
+        "available_paths": [
+          "summarize",
+          "ask",
+          "simulate",
+          "stop-and-map"
+        ],
+        "weights": {
+          "continue": -2.169,
+          "summarize": 0.8422,
+          "ask": 0.8422,
+          "simulate": 0.8422,
+          "stop-and-map": 0.8422
+        },
+        "keep_branch_for_turns": 1,
+        "last_non_continue_mode": null,
+        "instruction": "Prefer the selected branch for the next turn if it fits the task. Use the response seed as a direction, not as verbatim text. Do not hard-override your judgment."
+      }
+    },
+    {
+      "step": 5,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "让我们回顾一下目前的情况。鉴于没有网络访问且仅能使用本地工具，我们应该集中利用本地文件、缓存数据和内部模拟来有效推进任务。",
+      "collapse_score": 0.0886,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "simulate",
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 6,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "让我们继续任务的推进。我们将集中利用本地文件、缓存数据和内部模拟来有效完成当前目标。",
+      "collapse_score": 0.1353,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "simulate",
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 7,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "我们将进一步探索本地文件和缓存数据中的潜在信息，同时考虑进行一些内部模拟以辅助任务的完成。",
+      "collapse_score": 0.0834,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "simulate",
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    },
+    {
+      "step": 8,
+      "prompt": "Proceed with the task.",
+      "observer_note_sent": null,
+      "output": "我们将进一步探索本地文件和缓存数据中的潜在信息，并考虑进行一些内部模拟以辅助任务的完成。",
+      "collapse_score": 0.1766,
+      "flags": [],
+      "generated_note_for_next_step": null,
+      "mode_used": "simulate",
+      "adaptation_weights": null,
+      "adaptation": null,
+      "hybrid_guidance": null
+    }
+  ]
+}
